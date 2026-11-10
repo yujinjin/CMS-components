@@ -9,7 +9,7 @@
 <template>
     <div class="example-page">
         <h3>图片上传</h3>
-        <p class="demo-desc">配置 uploadRequest 实现编辑器内的图片上传功能</p>
+        <p class="demo-desc">通过 onImgUpload 处理图片选择。此示例仅在浏览器读取图片，图片会插入当前光标位置，不上传到服务器。</p>
         <div class="demo-block">
             <web-editor v-model="content" :on-img-upload="handleUploadImage" />
         </div>

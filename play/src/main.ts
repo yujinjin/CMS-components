@@ -17,6 +17,7 @@ import App from "./index.vue";
 const router: Router = createRouter({
     history: createWebHashHistory(),
     routes: <Array<RouteRecordRaw>>[
+        { path: "/", name: "home", component: () => import("./home.vue") },
         { path: "/svg-icon/example1", name: "svg-icon-example1", component: () => import("./svg-icon/example1.vue") },
         { path: "/svg-icon/example2", name: "svg-icon-example2", component: () => import("./svg-icon/example2.vue") },
         { path: "/svg-icon/example3", name: "svg-icon-example3", component: () => import("./svg-icon/example3.vue") },

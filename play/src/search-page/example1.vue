@@ -11,11 +11,17 @@
         <h3>基础用法</h3>
         <p class="demo-desc">search-page 组件将搜索表单和表格组合，适用于标准的搜索列表页面</p>
         <search-page :search-form-props="searchFormProps" :data-table-props="dataTableProps" />
+        <demo-result :value="lastParameters" title="最近发送的查询参数" />
     </div>
 </template>
 <script setup lang="ts">
-import { reactive } from "vue";
+import { reactive, ref } from "vue";
 import { SearchPage, type SearchFormProps, type DataTableProps } from "@yujinjin/cms-components-main/index";
+import DemoResult from "../components/demo-result.vue";
+import { queryDemoRows } from "../utils/demo";
+
+const lastParameters = ref<Record<string, any> | null>(null);
+const rows = Array.from({ length: 48 }, (_, index) => ({ id: index + 1, name: `演示项目 ${index + 1}`, status: index % 2 ? "0" : "1", createTime: "2026-11-02" }));
 
 const searchFormProps = reactive<SearchFormProps>({
     fields: [
@@ -36,19 +42,21 @@ const dataTableProps: DataTableProps = {
     columns: [
         { prop: "id", label: "ID", width: 80 },
         { prop: "name", label: "名称" },
-        { prop: "status", label: "状态" },
+        {
+            prop: "status",
+            label: "状态",
+            type: "enum",
+            data: [
+                { value: "1", label: "启用" },
+                { value: "0", label: "禁用" }
+            ]
+        },
         { prop: "createTime", label: "创建时间" }
     ],
     query: async (params: any) => {
-        // 模拟接口请求
-        console.log("查询参数:", params);
-        return {
-            rows: [
-                { id: 1, name: "测试1", status: "启用", createTime: "2024-01-01" },
-                { id: 2, name: "测试2", status: "禁用", createTime: "2024-01-02" }
-            ],
-            total: 2
-        };
+        lastParameters.value = { ...params };
+        await new Promise(resolve => setTimeout(resolve, 350));
+        return queryDemoRows(rows, params);
     }
 };
 </script>

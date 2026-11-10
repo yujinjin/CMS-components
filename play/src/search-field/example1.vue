@@ -16,11 +16,15 @@
                 <search-field v-model="value" placeholder="请输入搜索内容" />
             </div>
         </section>
+        <demo-result :value="value">
+            <template #actions><el-button size="small" text @click="value = ''">恢复初始值</el-button></template>
+        </demo-result>
     </div>
 </template>
 <script setup lang="ts">
 import { ref } from "vue";
 import { SearchField } from "@yujinjin/cms-components-main/index";
+import DemoResult from "../components/demo-result.vue";
 
 const value = ref("");
 </script>

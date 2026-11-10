@@ -50,15 +50,13 @@ import { ref, reactive } from "vue";
 import { ArrowDown } from "@element-plus/icons-vue";
 import { ElMessage } from "element-plus";
 import { DialogForm, type InputFormProps, type DialogFormButton, type DialogFormRef, type InputFormSlotScope } from "@yujinjin/cms-components-main/index";
-import img from "./head-photo-04.jpg";
+import { readDemoImage } from "../utils/demo";
 
 const visible = ref(false);
 
 const dialogFormRef = ref<DialogFormRef>();
 
-const uploadRequest = async (file: File) => {
-    return img;
-};
+const uploadRequest = readDemoImage;
 
 const inputFormData = reactive<InputFormProps>({
     fields: [

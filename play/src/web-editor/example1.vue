@@ -13,11 +13,15 @@
         <div class="demo-block">
             <web-editor v-model="content" />
         </div>
+        <demo-result :value="content" title="当前 HTML 内容">
+            <template #actions><el-button size="small" text @click="content = '<p>这是一个基础的富文本编辑器示例</p>'">恢复初始值</el-button></template>
+        </demo-result>
     </div>
 </template>
 <script setup lang="ts">
 import { ref } from "vue";
 import { WebEditor } from "@yujinjin/cms-components-main/index";
+import DemoResult from "../components/demo-result.vue";
 
 const content = ref("<p>这是一个基础的富文本编辑器示例</p>");
 </script>

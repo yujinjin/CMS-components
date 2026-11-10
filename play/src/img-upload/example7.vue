@@ -36,13 +36,12 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { ImgUpload } from "@yujinjin/cms-components-main/index";
+import { useDemoImageUpload } from "../utils/demo";
 import img from "./03.jpeg";
 
 const arrayValues = ref<string[]>([img]);
 const separatorValues = ref(img);
 const stringValues = ref(img);
 
-const uploadRequest = async (file: File) => {
-    return img;
-};
+const uploadRequest = useDemoImageUpload();
 </script>

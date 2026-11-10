@@ -25,12 +25,13 @@
 import { ref, type Ref } from "vue";
 import { ElMessage } from "element-plus";
 import { type SearchPageRef, type SearchFormProps, type ActionBarProps, type DataTableProps, SearchPage } from "@yujinjin/cms-components-main/index";
+import { queryDemoRows } from "../utils/demo";
 
 // 搜索页面实例引用
 const searchPageRef = ref<SearchPageRef>();
 
 // 初始加载状态
-const isLoadingForInit = ref(false);
+const isLoadingForInit = ref(true);
 
 // 搜索表单配置
 const searchFormProps = ref<SearchFormProps>({
@@ -75,10 +76,7 @@ const mockQuery = async function (params: any) {
         { id: 4, name: "赵六", status: "0", createTime: "2026-04-05 16:00:00" },
         { id: 5, name: "孙七", status: "1", createTime: "2026-05-20 11:30:00" }
     ];
-    return {
-        total: allData.length,
-        rows: allData
-    };
+    return queryDemoRows(allData, params);
 };
 
 // 数据表格配置（含 filters 外部筛选）

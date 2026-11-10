@@ -13,12 +13,16 @@
         <div class="demo-block">
             <check-select v-model="values" :data="data" option-value-key="id" option-label-key="name" />
         </div>
+        <demo-result :value="values">
+            <template #actions><el-button size="small" text @click="values = ['1', '2']">恢复初始值</el-button></template>
+        </demo-result>
     </div>
 </template>
 <script setup lang="ts">
 import { CheckSelect } from "@yujinjin/cms-components-main/index";
 import { ref } from "vue";
+import DemoResult from "../components/demo-result.vue";
 
 const values = ref(["1", "2"]);
-const data: Array<{ id: string; name: string }> = Array.from({ length: 10 }, (value, index) => ({ id: index.toString(), name: `option ${index}` }));
+const data: Array<{ id: string; name: string }> = Array.from({ length: 10 }, (value, index) => ({ id: index.toString(), name: `选项 ${index}` }));
 </script>

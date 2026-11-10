@@ -52,6 +52,7 @@
             <div class="demo-block">
                 <svg-icon :value="ExitFullScreen" class="clickable" @click="handleClick" />
             </div>
+            <div class="info-display" role="status">图标已点击 {{ clickCount }} 次</div>
         </section>
 
         <!-- 所有图标列表 -->
@@ -70,7 +71,7 @@
     </div>
 </template>
 <script setup lang="ts">
-import { shallowRef } from "vue";
+import { ref, shallowRef } from "vue";
 import { useClipboard } from "@vueuse/core";
 import { ElMessage } from "element-plus";
 import { SvgIcon } from "@yujinjin/cms-components-main/index";
@@ -105,6 +106,7 @@ const icons = shallowRef([
 ]);
 
 const { copy, isSupported } = useClipboard({ legacy: true });
+const clickCount = ref(0);
 
 const copyTextHandle = async function (text: string) {
     if (!isSupported.value) {
@@ -120,6 +122,7 @@ const copyTextHandle = async function (text: string) {
 };
 
 const handleClick = () => {
+    clickCount.value++;
     ElMessage({
         message: "图标被点击",
         type: "success"

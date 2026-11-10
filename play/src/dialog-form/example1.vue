@@ -16,14 +16,17 @@
         </div>
 
         <dialog-form ref="dialogFormRef" :is-show="visible" :input-form-props="{ fields }" :dialog-props="{ title: '新增用户' }" :buttons="buttons" @close="visible = false" />
+        <demo-result :value="submittedValue" title="最近提交的表单" />
     </div>
 </template>
 <script setup lang="ts">
 import { ref } from "vue";
 import { ElMessage } from "element-plus";
 import { DialogForm, type DialogFormButton, type InputFormField, type DialogFormRef } from "@yujinjin/cms-components-main/index";
+import DemoResult from "../components/demo-result.vue";
 
 const visible = ref(false);
+const submittedValue = ref<Record<string, any> | null>(null);
 
 const dialogFormRef = ref<DialogFormRef>();
 
@@ -39,6 +42,7 @@ const handleAdd = () => {
 
 const handleSubmit = async (data: any) => {
     await dialogFormRef.value?.validate();
+    submittedValue.value = { ...data };
     ElMessage.info(`提交数据: ${JSON.stringify(data)}`);
 };
 

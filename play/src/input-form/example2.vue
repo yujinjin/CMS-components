@@ -16,7 +16,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { type InputFormField, InputForm } from "@yujinjin/cms-components-main/index";
-import img from "./head-photo-04.jpg";
+import { readDemoImage } from "../utils/demo";
 
 const formData = ref({
     name: "",
@@ -27,9 +27,7 @@ const formData = ref({
     description: ""
 });
 
-const uploadRequest = async (file: File) => {
-    return img;
-};
+const uploadRequest = readDemoImage;
 
 const fields: InputFormField[] = [
     { name: "name", label: "姓名", type: "input", rules: [{ required: true, message: "请输入姓名" }] },

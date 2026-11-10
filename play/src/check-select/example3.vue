@@ -13,12 +13,17 @@
         <div class="demo-block">
             <check-select v-model="values" :data="data" option-value-key="id" option-label-key="name" :props="{ multipleLimit: 3, clearable: true }" />
         </div>
+        <p class="demo-desc">输入关键词后，全选只作用于匹配选项。达到 3 项上限时，全选入口禁用；取消单项可释放名额。</p>
+        <demo-result :value="{ selected: values, count: values.length, limit: 3 }" title="选择结果">
+            <template #actions><el-button size="small" text @click="values = []">清空选择</el-button></template>
+        </demo-result>
     </div>
 </template>
 <script setup lang="ts">
 import { CheckSelect } from "@yujinjin/cms-components-main/index";
 import { ref } from "vue";
+import DemoResult from "../components/demo-result.vue";
 
 const values = ref(["1", "2"]);
-const data: Array<{ id: string; name: string }> = Array.from({ length: 10 }, (value, index) => ({ id: index.toString(), name: `option ${index}` }));
+const data: Array<{ id: string; name: string }> = Array.from({ length: 10 }, (value, index) => ({ id: index.toString(), name: `选项 ${index}` }));
 </script>

@@ -11,10 +11,15 @@
         <h3>基础用法</h3>
         <p class="demo-desc">search-form 组件用于搜索场景，封装了搜索表单的常用功能</p>
         <search-form :fields="fields" :is-show-collapse="false" @search="handleSearch" />
+        <demo-result :value="searchedValue" title="最近提交的查询条件" />
     </div>
 </template>
 <script setup lang="ts">
 import { type SearchFormField, SearchForm } from "@yujinjin/cms-components-main/index";
+import { ref } from "vue";
+import DemoResult from "../components/demo-result.vue";
+
+const searchedValue = ref<Record<string, any> | null>(null);
 
 const fields: SearchFormField[] = [
     { name: "keyword", label: "关键词", type: "input" },
@@ -32,6 +37,6 @@ const fields: SearchFormField[] = [
 ];
 
 const handleSearch = (data: any) => {
-    console.log("搜索数据:", data);
+    searchedValue.value = { ...data };
 };
 </script>

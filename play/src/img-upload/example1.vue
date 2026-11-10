@@ -13,16 +13,20 @@
         <div class="demo-block">
             <img-upload v-model="values" :upload-request="uploadRequest" />
         </div>
+        <p class="demo-desc">文件仅在当前浏览器内读取，不发送到服务器。选择不同图片即可看到对应预览。</p>
+        <demo-result :value="{ count: values.length, images: values.map((url, index) => ({ index: index + 1, source: url.startsWith('data:') ? '本地图片' : url })) }" title="图片列表">
+            <template #actions><el-button size="small" text @click="values = []">清空图片</el-button></template>
+        </demo-result>
     </div>
 </template>
 <script setup lang="ts">
 import { ref } from "vue";
 import { ImgUpload } from "@yujinjin/cms-components-main/index";
+import { readDemoImage } from "../utils/demo";
+import DemoResult from "../components/demo-result.vue";
 import img from "./03.jpeg";
 
-const values = ref([]);
+const values = ref<string[]>([]);
 
-const uploadRequest = async (file: File) => {
-    return img;
-};
+const uploadRequest = readDemoImage;
 </script>
