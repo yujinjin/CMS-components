@@ -113,6 +113,57 @@ describe("表格枚举列组件", () => {
         });
     });
 
+    describe("字符串编码匹配", () => {
+        test("数字前缀不会让枚举顺序改变匹配结果", () => {
+            const data = [
+                { value: 1, label: "已提交" },
+                { value: "1A", label: "待复核" }
+            ];
+            expect(createWrapper({ value: "1A", data }).text()).toBe("待复核");
+            expect(createWrapper({ value: "1A", data: [...data].reverse() }).text()).toBe("待复核");
+        });
+
+        test("未匹配的字母数字编码、小数、指数和十六进制串保留原文", () => {
+            const value = "1A,1.5,1e0,0x1";
+            expect(createWrapper({ value }).text()).toBe(value);
+        });
+
+        test("字符串精确匹配优先于数值兼容，保留前导零的区别", () => {
+            const data = [
+                { value: 1, label: "数字" },
+                { value: "1", label: "字符串" },
+                { value: "01", label: "编号" }
+            ];
+            expect(createWrapper({ value: "1,01", data }).text()).toBe("字符串,编号");
+            expect(createWrapper({ value: 1, data: [...data].reverse() }).text()).toBe("数字");
+        });
+
+        test("没有对应字符串时仍兼容带符号、空格和前导零的十进制整数", () => {
+            const data = [...mockEnums, { value: -2, label: "负数" }];
+            expect(createWrapper({ value: " +01 , -2 ,0", data }).text()).toBe("Active,负数,Inactive");
+        });
+
+        test("超出安全整数范围的编码不会因精度丢失匹配到其他值", () => {
+            const value = "9007199254740993";
+            const data = [{ value: Number.MAX_SAFE_INTEGER + 1, label: "相邻编号" }];
+            expect(createWrapper({ value, data }).text()).toBe(value);
+        });
+
+        test("自定义字段和分隔符下逐项匹配并保留空项", () => {
+            const wrapper = createWrapper({
+                value: "1A|1||1B",
+                separator: "|",
+                valueKey: "code",
+                textKey: "name",
+                data: [
+                    { code: 1, name: "已提交" },
+                    { code: "1A", name: "待复核" }
+                ]
+            });
+            expect(wrapper.text()).toBe("待复核|已提交||1B");
+        });
+    });
+
     describe("自定义字段配置", () => {
         test("使用自定义枚举取值字段", () => {
             const customEnums = [
