@@ -43,7 +43,7 @@ const props = defineProps({
 });
 
 // 数字/布尔值严格匹配，确保 0 和 false 不被当作空值；未命中时展示原值。
-// 字符串按 separator 拆分，各段兼容字符串和 parseInt 后的数字匹配，最后按原分隔符拼接。
+// 字符串按 separator 拆分，优先匹配原始编码，未命中时仅将完整的十进制安全整数按数字匹配。
 const enumText = computed(() => {
     if (typeof props.value === "number" || typeof props.value === "boolean") {
         const findItem = props.data.find(dateItem => dateItem[props.valueKey] === props.value);
@@ -58,11 +58,14 @@ const enumText = computed(() => {
             if (!item) {
                 return "";
             }
-            const findItem = props.data.find(dateItem => dateItem[props.valueKey] === item || dateItem[props.valueKey] === parseInt(item, 10));
-            if (findItem) {
-                return findItem[props.textKey];
+            let match = props.data.find(entry => entry[props.valueKey] === item);
+            if (!match && /^[+-]?\d+$/.test(item.trim())) {
+                const numericValue = Number(item);
+                if (Number.isSafeInteger(numericValue)) {
+                    match = props.data.find(entry => entry[props.valueKey] === numericValue);
+                }
             }
-            return item;
+            return match ? match[props.textKey] : item;
         })
         .join(props.separator);
 });
